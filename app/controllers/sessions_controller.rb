@@ -1,16 +1,16 @@
 class SessionsController < ApplicationController
   skip_before_action :require_login
 
+  layout "side-by-side"
+
   def new
-    @photo = Rails.cache.read("random_photo")
-    if @photo == nil
-      @photo = ""
+    if @current_user && @current_user.onboarding_complete
+      # TODO: redirect to main page
+    elsif @current_user
+      redirect_to onboarding_path
     else
-      @author = @photo["author"]
-      @acft = @photo["airline"]
-      @photo = @photo["url"]
+      render :new
     end
-    render :new
   end
 
   def create
@@ -21,11 +21,17 @@ class SessionsController < ApplicationController
     user = User.find_or_create_by(provider: user["provider"], uid: user["uid"]) do |u|
       u.provider = user["provider"] # should be discord, unless it was via /auth/dev
       u.uid = user["uid"]
-      u.username = user_info["nickname"] # nickname is actually the username
+      u.username = user_info["name"] # omniauth-discord maps username to info["name"]
       u.avatar_url = user_info["image"]
       u.units = "metric"
       u.public_profile = false
       u.onboarding_complete = false
+    end
+    if user
+      user.username = user_info["name"]
+      if not user.save
+        flash[:error] = "Could not save username"
+      end
     end
     if !existing_remember_me && remember_me
       raw_token = SecureRandom.hex(16)

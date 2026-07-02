@@ -1,0 +1,13 @@
+<h1>Stats<span class="text-24">24</span></h1>
+<p>Hello <%= @current_user.username %>!</p>
+<p>
+    Per 24Data's TOS, we keep 14 days of data by default. For lifetime statistics and flight logging, you may opt in below for longer term data storage. You may change this at any time.
+</p>
+<%= form_tag('/onboarding/', method: 'patch', data: {turbo: false}, class: "login-form") do %>
+    <%= label_tag :consent do %>
+        <%= check_box_tag :consent, "1" %> Retain my data longer than 14 days
+    <% end %>
+    <button type='submit'>
+        <span>Continue</span>
+    </button>
+<% end %>

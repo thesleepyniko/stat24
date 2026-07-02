@@ -1,7 +1,9 @@
 class OnboardingController < ApplicationController
+  layout "side-by-side"
 
   def index # handles redirection
     # i don't want to add an onboarding step so have this until this gets too complicated
+    @username = @current_user.username
     if !@current_user.consent
       @current_step = "consent"
       render "consent"

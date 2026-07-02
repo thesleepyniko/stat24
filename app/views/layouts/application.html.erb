@@ -29,6 +29,6 @@
         <div class="flash flash-<%= type %>" role="alert"><%= message %></div>
     <% end %>
     </div>
-    <%= yield %>
+    <%= content_for?(:content) ? yield(:content) : yield %>
   </body>
 </html>

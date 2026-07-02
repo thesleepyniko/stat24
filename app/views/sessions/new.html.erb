@@ -7,42 +7,14 @@
         <% end %>
     <% end %>
 <% end %>
-
-<div class="login-page">
-    <div class="login-content">
-        <h1>Stats<span class="text-24">24</span></h1>
-        <p>Welcome! To get started, login with your Discord account.</p>
-        <%= form_tag('/auth/discord', method: 'post', data: {turbo: false}, class: "login-form") do %>
-            <button type='submit'>
-                <%= image_tag "Discord-Symbol-White.svg", alt: "" %>
-                <span>Login with Discord</span>
-            </button>
-            <%= label_tag :remember_me do %>
-                <%= check_box_tag :remember_me, "1" %> Remember me
-            <% end %>
-        <% end %>
-    </div>
-    <% if @photo.present? %>
-        <div>
-            <img src="https://tico09.com<%= @photo %>" class="random-image-landing">
-            <div>
-                <p class="photo-subtitle">Photo by <%= @author %> via 24SPY Photos
-                    <% if (@acft != "Default") && @acft != nil %>
-                    <br>
-                    <%= @acft %> depicted
-                    <% end %>
-                </p>
-            </div>
-        </div>
-    <% else %>
-        <div>
-            <img src="https://tico09.com/photos/api/images/B747/DLH/1754255537324_1015269686394507316.webp" class="random-image">
-            <div>
-                <p class="photo-subtitle">Photo by oliiiiveeer via 24SPY Photos
-                <br>
-                B747 / DLH depicted
-                </p>
-            </div>
-        </div>
+<h1>Stats<span class="text-24">24</span></h1>
+<p>Welcome! To get started, login with your Discord account.</p>
+<%= form_tag('/auth/discord', method: 'post', data: {turbo: false}, class: "login-form") do %>
+    <button type='submit' class="login">
+        <%= image_tag "Discord-Symbol-White.svg", alt: "" %>
+        <span>Login with Discord</span>
+    </button>
+    <%= label_tag :remember_me do %>
+        <%= check_box_tag :remember_me, "1" %> Remember me
     <% end %>
-</div>
+<% end %>

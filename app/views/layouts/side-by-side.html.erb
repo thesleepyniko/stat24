@@ -1,0 +1,31 @@
+<% content_for :content do %>
+    <div class="side-by-side">
+        <div class="content">
+            <%= yield %>
+        </div>
+        <% if @photo.present? %>
+            <div>
+                <img src="https://tico09.com<%= @photo %>" class="random-image-landing">
+                <div>
+                    <p class="photo-subtitle">Photo by <%= @author %> via 24SPY Photos
+                        <% if (@acft != "Default") && @acft != nil %>
+                        <br>
+                        <%= @acft %> depicted
+                        <% end %>
+                    </p>
+                </div>
+            </div>
+        <% else %>
+            <div>
+                <img src="https://tico09.com/photos/api/images/B747/DLH/1754255537324_1015269686394507316.webp" class="random-image">
+                <div>
+                    <p class="photo-subtitle">Photo by oliiiiveeer via 24SPY Photos
+                    <br>
+                    B747 / DLH depicted
+                    </p>
+                </div>
+            </div>
+        <% end %>
+    </div>
+<% end %>
+<%= render template: "layouts/application" %>

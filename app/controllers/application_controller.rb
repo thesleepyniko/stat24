@@ -7,6 +7,19 @@ class ApplicationController < ActionController::Base
 
   before_action :resurrect_session
   before_action :require_login
+  before_action :retrieve_image
+  before_action :set_current_user
+
+  def retrieve_image
+    @photo = Rails.cache.read("random_photo")
+    if @photo == nil
+      @photo = ""
+    else
+      @author = @photo["author"]
+      @acft = @photo["airline"]
+      @photo = @photo["url"]
+    end
+  end
 
   def resurrect_session
     existing_remember_me = cookies.encrypted["remember_me"]
@@ -35,6 +48,12 @@ class ApplicationController < ActionController::Base
     @current_user ||= User.find_by(id: session[:user_id])
     if !@current_user
       redirect_to login_path
+    end
+  end
+
+  def set_current_user
+    if session[:user_id] && !@current_user
+      @current_user = User.find_by(id: session[:user_id])
     end
   end
 end

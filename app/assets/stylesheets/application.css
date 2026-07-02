@@ -21,6 +21,8 @@
     --bg: #000;
     --text: #fff;
     --link: #89b4fa;
+    --button-primary: #eac746;
+    --button-primary-hover: #f2d871;
 }
 
 body {
@@ -57,8 +59,8 @@ p {
     display: inline-block;
     font-family: "IBM Plex Sans", sans-serif;
     font-size: clamp(1rem, 2vw, 1.25rem);
-    background-color: #f5a97f;
-    color: #2B2B2B;
+    background-color: var(--button-primary);
+    color: #000;
     border: none;
     border-radius: 5px;
     padding: 0.5rem 1.5rem;
@@ -68,8 +70,8 @@ p {
 }
 
 .primary-btn:hover {
-    color: #2B2B2B;
-    background-color: rgb(253, 185, 149);
+    background-color: var(--button-primary-hover);
+    color: #000;
     cursor: pointer;
 }
 
@@ -126,26 +128,26 @@ p {
 
 .flash-error,
 .flash-alert {
-    background-color: #3a2530;
+    background-color: #521726;
     border-left-color: #f38ba8;
     color: #cad3f5;
 }
 
 .flash-warning {
-    background-color: #3a352a;
+    background-color: #4d4212;
     border-left-color: #f9e2af;
     color: #cad3f5;
 }
 
 .flash-notice,
 .flash-info {
-    background-color: #262f3f;
+    background-color: #172a52;
     border-left-color: #89b4fa;
     color: #cad3f5;
 }
 
 .flash-success {
-    background-color: #29382a;
+    background-color: #17421f;
     border-left-color: #a6e3a1;
     color: #cad3f5;
 }
@@ -154,6 +156,20 @@ p {
     position: absolute;
     top: 1rem;
     z-index: 999;
+}
+
+input[type="checkbox"] {
+    height: 1.5em;
+    width: 1.5em;
+    border: solid;
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: #6c7086;
+}
+
+input[type="checkbox"]:hover {
+    border-color: #7b7f9a;
+    cursor: pointer;
 }
 
 /* landing page */
@@ -188,7 +204,7 @@ p {
 .landing-page button {
     font-family: "IBM Plex Sans", sans-serif;
     font-size: clamp(1rem, 2vw, 1.25rem);
-    background-color: #f5a97f;
+    background-color: var(--button-primary);
     color: rgb(54, 58, 79);
     border: none;
     border-radius: 5px;
@@ -197,7 +213,7 @@ p {
 }
 
 .landing-page button:hover {
-    background-color: rgb(253, 185, 149);
+    background-color: var(--button-primary-hover);
     cursor: pointer;
 }
 
@@ -253,13 +269,13 @@ p {
 
 /* login page */
 
-.login-page {
+.side-by-side {
     display: flex;
     flex-direction: row;
     min-height: 100vh;
 }
 
-.login-page img {
+.side-by-side img {
     max-width: 100%;
     height: auto;
     display: block;
@@ -271,13 +287,13 @@ p {
     align-items: flex-start;
 }
 
-.login-page > div:last-child {
+.side-by-side > div:last-child {
     flex: 1;
     min-width: 0;
     position: relative;
 }
 
-.login-page .photo-subtitle {
+.side-by-side .photo-subtitle {
     position: absolute;
     bottom: 1rem;
     right: 1rem;
@@ -289,15 +305,23 @@ p {
     text-align: right;
 }
 
-.login-page .random-image-landing,
-.login-page .random-image {
+.side-by-side .random-image-landing,
+.side-by-side .random-image {
     width: 100%;
     height: 100vh;
     object-fit: cover;
     display: block;
 }
 
-.login-form button {
+.side-by-side .content button.login {
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    background-color: #5865F2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.5rem 1.5rem;
+    transition: background-color 0.2s ease-in-out;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -306,12 +330,17 @@ p {
     white-space: nowrap;
 }
 
+.side-by-side .content button.login:hover {
+    background-color: #6f7cf5;
+    cursor: pointer;
+}
+
 .login-form button img {
     height: 1.2em;
     width: auto;
 }
 
-.login-content {
+.side-by-side .content {
     flex: 1;
     align-self: center;
     align-items: center;
@@ -320,28 +349,34 @@ p {
     margin-right: var(--gutter);
 }
 
-.login-content button {
+.side-by-side .content button {
     font-family: "IBM Plex Sans", sans-serif;
     font-size: clamp(1rem, 2vw, 1.25rem);
-    background-color: #5865F2;
-    color: white;
+    background-color: var(--button-primary);
+    color: black;
     border: none;
     border-radius: 5px;
     padding: 0.5rem 1.5rem;
-    opacity: 0.9;
-    transition: opacity 0.2s ease-in-out;
+    transition: background-color 0.2s ease-in-out;
 }
 
-.login-content button:hover {
-    opacity: 1;
+.side-by-side .content button:hover {
+    background-color: var(--button-primary-hover);
     cursor: pointer;
 }
 
-.login-content label {
+.side-by-side .content label {
     font-family: "IBM Plex Sans", sans-serif;
 }
 
-.login-content input {
-    margin-top: 0.5rem;
+.side-by-side .content label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: .5em;
+}
+
+.side-by-side .content input[type="checkbox"] {
+    padding-left: 0;
     margin-left: 0;
 }
