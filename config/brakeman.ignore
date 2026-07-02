@@ -1,0 +1,28 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 70,
+      "fingerprint": "187274d79e96ce9c54905d27580f40043e3e0dec63f60b17ef46a72793d159b0",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/onboarding_controller.rb",
+      "line": 51,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.require(:user).permit(:consent, :role, :referral)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OnboardingController",
+        "method": "onboarding_params"
+      },
+      "user_input": null,
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": "role is a user-selected onboarding attribute (pilot/atc/observer), not a privilege field. The privilege field is access_level, which is not permitted."
+    }
+  ],
+  "brakeman_version": "8.0.5"
+}

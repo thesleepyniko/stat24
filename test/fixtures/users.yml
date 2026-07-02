@@ -1,9 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  provider: MyString
-  uid: MyString
-  username: MyString
+  provider: github
+  uid: "1"
+  username: userone
   avatar_url: MyString
   onboarding_complete: false
   timezone: MyString
@@ -11,9 +11,9 @@ one:
   public_profile: false
 
 two:
-  provider: MyString
-  uid: MyString
-  username: MyString
+  provider: github
+  uid: "2"
+  username: usertwo
   avatar_url: MyString
   onboarding_complete: false
   timezone: MyString

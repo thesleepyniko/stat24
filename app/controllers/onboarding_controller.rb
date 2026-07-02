@@ -1,6 +1,8 @@
 class OnboardingController < ApplicationController
   layout "side-by-side"
 
+  STEPS = %w[consent role referral].freeze
+
   def index # handles redirection
     # i don't want to add an onboarding step so have this until this gets too complicated
     @username = @current_user.username
@@ -21,25 +23,31 @@ class OnboardingController < ApplicationController
   end
 
   def update # will handle updates
+    step = current_step
     if @current_user.update(onboarding_params)
-      if params[:current_step] == "referral"
+      if step == "referral"
         if @current_user.update(onboarding_complete: true)
           redirect_to onboarding_path, status: :see_other
         else
           flash.now[:error] = "Could not complete onboarding, try again"
-          render params[:current_step], status: :internal_server_error
+          render step, status: :internal_server_error
         end
+      else
+        redirect_to onboarding_path, status: :see_other
       end
-      redirect_to onboarding_path, status: :see_other
     else
       flash.now[:error] = "Couldn't update user, try again"
-      render params[:current_step], status: :unprocessable_entity
+      render step, status: :unprocessable_entity
     end
   end
 
   private
 
+  def current_step
+    STEPS.include?(params[:current_step]) ? params[:current_step] : (raise ActionController::BadRequest, "Invalid onboarding step")
+  end
+
   def onboarding_params
-    params.require(:user).permit(:consent, :role, :referral, :onboarding_complete)
+    params.require(:user).permit(:consent, :role, :referral)
   end
 end
